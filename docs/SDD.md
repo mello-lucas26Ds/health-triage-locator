@@ -27,7 +27,7 @@ Next.js 16 (App Router) com camadas organizadas por responsabilidade. Aplicaçã
 └─────────────────────────────────────────────────────┘
 ```
 
-**Nota (ADR-001):** o App Router exige `src/app`; a camada de apresentação é `src/app` + `src/components` + `src/hooks`. Os controladores HTTP são rotas finas que validam (zod) e delegam aos casos de uso.
+**Nota (ADR-001):** o App Router exige `src/app`; a camada de apresentação é `src/app` + `src/components`. Os controladores HTTP são rotas finas que validam (zod) e delegam aos casos de uso.
 
 ## Componentes e responsabilidades
 

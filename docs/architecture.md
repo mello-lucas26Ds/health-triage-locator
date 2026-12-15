@@ -6,7 +6,7 @@ MVP público de triagem + localização; dados de unidades só existem em OpenSt
 
 ## ADR-001 — Camadas dentro das convenções do Next.js
 
-**Decisão:** `domain/`, `application/`, `infrastructure/` como pastas próprias; apresentação = `src/app` + `src/components` + `src/hooks` (convenção obrigatória do App Router).
+**Decisão:** `domain/`, `application/`, `infrastructure/` como pastas próprias; apresentação = `src/app` + `src/components` (convenção obrigatória do App Router).
 **Trade-off:** não há pasta física `presentation/`; compensado por rotas finas que só validam e delegam.
 **Alternativa rejeitada:** monorepo separando front/back (custo alto para um MVP).
 

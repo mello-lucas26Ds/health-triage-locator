@@ -3,8 +3,11 @@
 // Proteções:
 // 1. Rate limiting (30 req/min por IP nas rotas de API) — módulo testável
 // 2. Bloqueio de métodos não permitidos nas API routes
-// 3. Headers de segurança em todas as respostas
-// 4. CORS restrito (configurável via ALLOWED_ORIGINS)
+// 3. CORS deny-by-default (só libera o que estiver em ALLOWED_ORIGINS)
+//
+// Headers de segurança (CSP, nosniff, X-Frame-Options, Referrer-Policy,
+// Permissions-Policy, HSTS) ficam em next.config.ts, aplicados a todas as
+// respostas pela Vercel — não são duplicados aqui.
 //
 // Observação: em serverless o rate limit é por instância (aproximado).
 // Limites rígidos exigem store compartilhado (ver docs/architecture.md).
@@ -46,22 +49,15 @@ export function proxy(request: NextRequest) {
 
   const response = NextResponse.next();
 
-  response.headers.set("X-Frame-Options", "DENY");
-  response.headers.set("X-Content-Type-Options", "nosniff");
-  response.headers.set("X-XSS-Protection", "1; mode=block");
-  response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
-  response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(self)");
-
+  // CORS deny-by-default: sem ALLOWED_ORIGINS nenhuma origem é liberada.
   const origin = request.headers.get("origin");
   if (origin) {
-    const allowedOrigins = (process.env.ALLOWED_ORIGINS || "*")
+    const allowedOrigins = (process.env.ALLOWED_ORIGINS || "")
       .split(",")
-      .map((s) => s.trim());
-    if (allowedOrigins.includes("*") || allowedOrigins.includes(origin)) {
-      response.headers.set(
-        "Access-Control-Allow-Origin",
-        allowedOrigins.includes("*") ? "*" : origin
-      );
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (allowedOrigins.includes(origin)) {
+      response.headers.set("Access-Control-Allow-Origin", origin);
       response.headers.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
       response.headers.set("Access-Control-Allow-Headers", "Content-Type");
       response.headers.set("Access-Control-Max-Age", "86400");
