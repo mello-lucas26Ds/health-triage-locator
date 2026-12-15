@@ -389,4 +389,4 @@ and pull request to `main` (`.github/workflows/ci.yml`).
 
 ## License
 
-MIT. If you plan a different license, change it here and add the corresponding `LICENSE` file.
+MIT — see [LICENSE](LICENSE).
