@@ -10,14 +10,14 @@
 ## Comandos
 
 ```bash
-npm test             # 198 testes unitários + adversariais (sem rede)
+npm test             # 209 testes unitários + adversariais (sem rede)
 npm run typecheck    # tsc --noEmit
 npm run lint         # eslint
 npm run build        # build de produção
 npm run dev          # terminal 1
 npm run test:smoke   # terminal 2 — 17 verificações HTTP (não exige Overpass)
 npm run test:e2e     # terminal 2 — 23 verificações E2E (exige Overpass ou stub)
-node scripts/precision-5examples.mjs   # com o servidor no ar — 6 casos reais de CEP/endereço com asserts 1–10 km (RF-012)
+npm run test:precision   # com o servidor no ar — 6 casos reais de CEP/endereço com asserts 1–10 km (RF-012)
 ```
 
 ## REGRAS DE GOAL VÁLIDO
