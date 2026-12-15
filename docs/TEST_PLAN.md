@@ -105,5 +105,5 @@ Um "goal" (verificação) só conta se for:
 
 1. Env vars: `DEFAULT_LAT`, `DEFAULT_LNG`, `SEARCH_RADIUS_KM`, opcional `GEMINI_API_KEY`, opcional `NOMINATIM_EMAIL`, `ALLOWED_ORIGINS` com o domínio final.
 2. `ALLOWED_ORIGINS` **não** pode ficar `*` em produção.
-3. Smoke test pós-deploy: `BASE_URL=https://seu-app.vercel.app npm run test:smoke` → 17/17.
+3. Smoke test pós-deploy: `BASE_URL=https://health-triage-locator.vercel.app npm run test:smoke` → 17/17.
 4. Se IPs da Vercel forem bloqueados pela Overpass: definir `OVERPASS_API_URL` para instância própria (PRE_MORTEM R-10).
