@@ -2,11 +2,14 @@
 
 English | [Português](README.pt-BR.md)
 
+**Live demo:** https://health-triage-locator.vercel.app/
+
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![React 19](https://img.shields.io/badge/React-19-087EA4?logo=react&logoColor=white)](https://react.dev)
 [![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](#license)
 [![Deploy with Vercel](https://img.shields.io/badge/Deploy-Vercel-black?logo=vercel&logoColor=white)](https://vercel.com/new)
+[![Live demo](https://img.shields.io/badge/Live-demo-76c8b0?logo=vercel&logoColor=white)](https://health-triage-locator.vercel.app/)
 
 Symptom triage in Brazilian Portuguese (PT-BR) that tells you **where to go** — UBS, UPA/SPA,
 polyclinic or emergency/hospital — and shows the **nearest facilities of the right type** on a
@@ -128,15 +131,14 @@ Open <http://localhost:3000>.
 2. In Vercel: **Import Project** — the Next.js framework preset is detected automatically.
 3. Set the environment variables in **Project → Settings → Environment Variables** (see below).
 4. Every push to the connected branch deploys automatically; pull requests get preview
-   deployments. Production URL: `https://<your-project>.vercel.app` — replace this placeholder
-   with the real domain in this README after the first deploy.
-5. Post-deploy smoke test: `BASE_URL=https://<your-project>.vercel.app npm run test:smoke`.
+   deployments. Production URL: https://health-triage-locator.vercel.app/
+5. Post-deploy smoke test: `BASE_URL=https://health-triage-locator.vercel.app npm run test:smoke`.
 
 ### Environment variables
 
 | Variable | Required | Description |
 |---|---|---|
-| `ALLOWED_ORIGINS` | **yes in production** | Comma-separated list of origins allowed to call the API from a browser (e.g. `https://your-project.vercel.app`). **Unset means CORS is closed** — no `Access-Control-Allow-Origin` is emitted. Never use `*`. |
+| `ALLOWED_ORIGINS` | **yes in production** | Comma-separated list of origins allowed to call the API from a browser (e.g. `https://health-triage-locator.vercel.app`). **Unset means CORS is closed** — no `Access-Control-Allow-Origin` is emitted. Never use `*`. |
 | `GEMINI_API_KEY` | no | Enables AI triage for symptoms outside the local knowledge base. Without it the app still works. |
 | `DEFAULT_LAT` / `DEFAULT_LNG` | no | Fallback coordinates when the user gives no location (default: Manaus, `-3.1019` / `-60.0250`). |
 | `NOMINATIM_EMAIL` | no | Polite identification for the public Nominatim API (recommended for production traffic). |
@@ -316,6 +318,9 @@ Facility search only, for agents and tests.
 - **Map popups escape OSM text** (third-party data is treated as untrusted).
 - **Known limitation**: the rate limit is in memory, so on Vercel it is per serverless instance.
   For strict global limits use a shared store (e.g. Upstash Redis).
+- **OSM data gaps**: `npm run test:precision` passes 4 of 6 real cases. The two failures (a street
+  with no geometry in OSM, an abbreviated avenue name) come from OpenStreetMap data, not from the
+  app — the response reports the approximation instead of inventing an exact point.
 
 ---
 

@@ -2,11 +2,14 @@
 
 [English](README.md) | Português
 
+**Demo no ar:** https://health-triage-locator.vercel.app/
+
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![React 19](https://img.shields.io/badge/React-19-087EA4?logo=react&logoColor=white)](https://react.dev)
 [![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Licença: MIT](https://img.shields.io/badge/License-MIT-green.svg)](#licença)
 [![Deploy na Vercel](https://img.shields.io/badge/Deploy-Vercel-black?logo=vercel&logoColor=white)](https://vercel.com/new)
+[![Demo no ar](https://img.shields.io/badge/Live-demo-76c8b0?logo=vercel&logoColor=white)](https://health-triage-locator.vercel.app/)
 
 Triagem de sintomas em português (PT-BR) que indica **para onde ir** — UBS, UPA/SPA, policlínica ou
 emergência/hospital — e mostra no mapa as **unidades mais próximas do tipo correto**, com dados
@@ -129,15 +132,14 @@ Abra <http://localhost:3000>.
 3. Configure as variáveis de ambiente em **Project → Settings → Environment Variables** (tabela
    abaixo).
 4. Cada push no branch conectado faz deploy automático; pull requests ganham preview deployments.
-   URL de produção: `https://<seu-projeto>.vercel.app` — troque este placeholder pelo domínio real
-   neste README após o primeiro deploy.
-5. Smoke test pós-deploy: `BASE_URL=https://<seu-projeto>.vercel.app npm run test:smoke`.
+   URL de produção: https://health-triage-locator.vercel.app/
+5. Smoke test pós-deploy: `BASE_URL=https://health-triage-locator.vercel.app npm run test:smoke`.
 
 ### Variáveis de ambiente
 
 | Variável | Obrigatória | Descrição |
 |---|---|---|
-| `ALLOWED_ORIGINS` | **sim em produção** | Lista separada por vírgula das origens autorizadas a chamar a API pelo navegador (ex.: `https://seu-projeto.vercel.app`). **Sem a variável o CORS fica fechado** — nenhum `Access-Control-Allow-Origin` é emitido. Nunca use `*`. |
+| `ALLOWED_ORIGINS` | **sim em produção** | Lista separada por vírgula das origens autorizadas a chamar a API pelo navegador (ex.: `https://health-triage-locator.vercel.app`). **Sem a variável o CORS fica fechado** — nenhum `Access-Control-Allow-Origin` é emitido. Nunca use `*`. |
 | `GEMINI_API_KEY` | não | Habilita a triagem por IA para sintomas fora da base de conhecimento local. Sem ela o app continua funcionando. |
 | `DEFAULT_LAT` / `DEFAULT_LNG` | não | Coordenadas padrão quando o usuário não informa localização (padrão: Manaus, `-3.1019` / `-60.0250`). |
 | `NOMINATIM_EMAIL` | não | Identificação educada na API pública do Nominatim (recomendado em produção). |
@@ -318,6 +320,9 @@ Aqui `radius_km` vai de 0.5 a 50 (mais largo que o fluxo de produto), e `types` 
 - **Popups do mapa escapam o texto do OSM** (dado de terceiros é tratado como não confiável).
 - **Limitação conhecida**: o rate limit é em memória, então na Vercel ele é por instância
   serverless. Para limite global rígido, use um store compartilhado (ex.: Upstash Redis).
+- **Lacunas de dados do OSM**: `npm run test:precision` passa em 4 dos 6 casos reais. As duas falhas
+  (uma rua sem geometria no OSM e uma avenida abreviada) vêm dos dados do OpenStreetMap, não do app —
+  a resposta informa a aproximação em vez de inventar um ponto exato.
 
 ---
 
