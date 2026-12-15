@@ -318,6 +318,9 @@ Aqui `radius_km` vai de 0.5 a 50 (mais largo que o fluxo de produto), e `types` 
 - **Popups do mapa escapam o texto do OSM** (dado de terceiros é tratado como não confiável).
 - **Limitação conhecida**: o rate limit é em memória, então na Vercel ele é por instância
   serverless. Para limite global rígido, use um store compartilhado (ex.: Upstash Redis).
+- **Lacunas de dados do OSM**: `npm run test:precision` passa em 4 dos 6 casos reais. As duas falhas
+  (uma rua sem geometria no OSM e uma avenida abreviada) vêm dos dados do OpenStreetMap, não do app —
+  a resposta informa a aproximação em vez de inventar um ponto exato.
 
 ---
 

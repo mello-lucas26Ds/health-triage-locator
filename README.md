@@ -316,6 +316,9 @@ Facility search only, for agents and tests.
 - **Map popups escape OSM text** (third-party data is treated as untrusted).
 - **Known limitation**: the rate limit is in memory, so on Vercel it is per serverless instance.
   For strict global limits use a shared store (e.g. Upstash Redis).
+- **OSM data gaps**: `npm run test:precision` passes 4 of 6 real cases. The two failures (a street
+  with no geometry in OSM, an abbreviated avenue name) come from OpenStreetMap data, not from the
+  app — the response reports the approximation instead of inventing an exact point.
 
 ---
 
