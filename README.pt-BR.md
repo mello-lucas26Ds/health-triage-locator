@@ -84,7 +84,7 @@ uso orquestra regras de domínio e adaptadores de infraestrutura.
 
 ## Rodando localmente
 
-Requisitos: **Node.js 18+** (recomendado 20+) e npm. Rede é necessária apenas para geocodificação e
+Requisitos: **Node.js 20.9+** (exigido pelo Next.js 16; o CI usa Node 20) e npm. Rede é necessária apenas para geocodificação e
 busca de unidades (APIs públicas Nominatim/Overpass, sem chave).
 
 ```bash

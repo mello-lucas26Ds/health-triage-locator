@@ -84,7 +84,7 @@ infrastructure adapters.
 
 ## Getting started
 
-Requirements: **Node.js 18+** (20+ recommended) and npm. Network access is only needed for
+Requirements: **Node.js 20.9+** (required by Next.js 16; CI uses Node 20) and npm. Network access is only needed for
 geocoding and facility search (public Nominatim/Overpass APIs, no key required).
 
 ```bash

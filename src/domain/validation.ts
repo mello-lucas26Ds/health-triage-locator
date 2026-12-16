@@ -59,11 +59,6 @@ export const triageSchema = z.strictObject({
     .max(MAX_MESSAGE_LENGTH, `Mensagem muito longa (máx. ${MAX_MESSAGE_LENGTH} caracteres)`),
 });
 
-export type ProcessQueryInput = z.infer<typeof processQuerySchema>;
-export type SearchFacilitiesInput = z.infer<typeof searchFacilitiesSchema>;
-export type GeocodeInput = z.infer<typeof geocodeSchema>;
-export type TriageInput = z.infer<typeof triageSchema>;
-
 /** Formata erros do zod em uma mensagem única amigável (sem detalhes internos). */
 export function formatValidationError(error: z.ZodError): string {
   return error.issues

@@ -11,7 +11,7 @@
 import { haversineDistance, roundDistance } from "@/domain/geo";
 import { classifyFacilityType, isExcludedFacility } from "@/domain/facility-classifier";
 import type { Facility } from "@/domain/types";
-import { createCacheStore, facilityCacheKey, type CacheStore } from "./cache";
+import { createCacheStore, facilityCacheKey } from "./cache";
 
 const DEFAULT_ENDPOINTS = [
   "https://lz4.overpass-api.de/api/interpreter",
@@ -59,10 +59,6 @@ const overpassCache = createCacheStore<OverpassElement[]>({
   maxEntries: 100,
   defaultTtlMs: 15 * 60 * 1000,
 });
-
-export function getOverpassCache(): CacheStore<OverpassElement[]> {
-  return overpassCache;
-}
 
 export interface OverpassElement {
   id?: number;
