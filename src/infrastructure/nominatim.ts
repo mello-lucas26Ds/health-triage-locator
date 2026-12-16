@@ -24,7 +24,7 @@
 import { haversineDistance, roundDistance } from "@/domain/geo";
 import { classifyFacilityType } from "@/domain/facility-classifier";
 import type { Facility, ViaCepInfo, LocationPrecision } from "@/domain/types";
-import { createCacheStore, facilityCacheKey, geocodeCacheKey, type CacheStore } from "./cache";
+import { createCacheStore, facilityCacheKey, geocodeCacheKey } from "./cache";
 
 const DEFAULT_BASE_URL = "https://nominatim.openstreetmap.org";
 const VIACEP_BASE_URL = "https://viacep.com.br/ws";
@@ -36,10 +36,6 @@ const geocodeCache = createCacheStore<GeocodeResult | null>({
   defaultTtlMs: 30 * 60 * 1000,
 });
 
-export function getGeocodeCache(): CacheStore<GeocodeResult | null> {
-  return geocodeCache;
-}
-
 export function resetGeocodeCache(): void {
   geocodeCache.clear();
 }
@@ -48,14 +44,6 @@ const amenityCache = createCacheStore<Facility[]>({
   maxEntries: 100,
   defaultTtlMs: 15 * 60 * 1000,
 });
-
-export function getAmenityCache(): CacheStore<Facility[]> {
-  return amenityCache;
-}
-
-export function resetAmenityCache(): void {
-  amenityCache.clear();
-}
 
 function baseUrl(): string {
   return process.env.NOMINATIM_BASE_URL || DEFAULT_BASE_URL;

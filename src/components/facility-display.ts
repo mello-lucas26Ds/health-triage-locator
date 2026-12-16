@@ -29,19 +29,6 @@ export function getFacilityLabel(type: string): string {
   }
 }
 
-export function getFacilityIcon(type: string): string {
-  switch (type as FacilityType) {
-    case "emergencia":
-      return "🏥";
-    case "upa":
-      return "🚑";
-    case "ubs":
-      return "🏥";
-    default:
-      return "📍";
-  }
-}
-
 /**
  * Escapa texto para inserção segura em HTML (popups do Leaflet renderizam HTML).
  * Dados do OpenStreetMap são contribuídos por terceiros — SEMPRE escapar.
